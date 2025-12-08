@@ -34,6 +34,20 @@ recognition:
 *   `balanced`: Tolerance 0.6, requires 2 sample matches.
 *   `secure`: Tolerance 0.5, requires 3 sample matches.
 
+### Performance Tuning
+
+```yaml
+recognition:
+  scale_factor: 0.5       # Downscale for faster detection
+                          # 0.25 = fastest (lower accuracy)
+                          # 0.5 = balanced (recommended)
+                          # 1.0 = full resolution (slowest)
+  
+  try_rotations: false    # Try 90°/180°/270° rotations during auth
+                          # true = handles rotated camera/device (slower)
+                          # false = faster, upright faces only
+```
+
 ## Monitoring Settings (`monitoring`)
 
 These settings control the "walk-away lock" daemon.

@@ -44,7 +44,7 @@ if success:
     print(f"Hello {user}!")
 ```
 
-## PAM Integration (Experimental)
+## PAM Integration
 
 Linux Hello can integrate with PAM (Pluggable Authentication Modules) to unlock your computer or authorize `sudo`.
 
@@ -53,8 +53,15 @@ Linux Hello can integrate with PAM (Pluggable Authentication Modules) to unlock 
 ### Installation
 1.  Navigate to `pam/`.
 2.  Run `sudo ./install_pam.sh`.
-3.  This copies `pam_face_auth.py` to `/lib/security/`.
-4.  It modifies `/etc/pam.d/gdm-password` and `/etc/pam.d/sudo` to add `auth sufficient pam_python.so pam_face_auth.py`.
+3.  This configures `/etc/pam.d/` files to use face authentication via `pam_exec.so`.
+4.  Face auth runs first, password fallback is always available.
+
+### Configuration
+The script adds this line to PAM configuration files:
+```
+auth    sufficient    pam_exec.so quiet stdout /usr/local/bin/face-auth pam-authenticate
+```
 
 ### Uninstallation
 Run `sudo ./uninstall_pam.sh` inside the `pam/` directory.
+

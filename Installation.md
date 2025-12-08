@@ -5,7 +5,10 @@
 *   **OS**: Linux (Fedora, Ubuntu, Debian, Arch, etc.)
 *   **Python**: 3.8 or newer
 *   **Camera**: A functional webcam (IR recommended but RGB works fine)
-*   **Dependencies**: `python3-venv`, `tpm2-tools` (optional, for TPM support)
+*   **System Dependencies** (auto-installed by `install.sh` when run with sudo):
+    *   OpenBLAS, BLAS, LAPACK (for NumPy/dlib)
+    *   CMake, GCC/G++ (for dlib compilation)
+    *   `tpm2-tools` (optional, for TPM support)
 
 ## Quick Install
 
@@ -15,22 +18,23 @@
     cd linux-hello
     ```
 
-2.  **Run the installer**:
+2.  **Run the installer (System-wide recommended)**:
     ```bash
-    ./install.sh
+    sudo ./install.sh
     ```
 
     This script will:
     *   Create a virtual environment (`venv/`)
     *   Install Python dependencies
-    *   Create the default configuration (`~/.config/face-auth/config.yaml`)
-    *   Install systemd user services for the monitoring daemon
+    *   Install the `face-auth` command to `/usr/local/bin`
+    *   Install systemd services
 
-3.  **Add to PATH**:
-    The installer creates a symlink in `~/.local/bin`. Ensure this is in your PATH:
+3.  **Install PAM Module (For sudo/login capability)**:
     ```bash
-    export PATH="$HOME/.local/bin:$PATH"
+    sudo ./pam/install_pam.sh
     ```
+    *   This configures `/etc/pam.d/` files to use face authentication.
+    *   Face auth runs first, password fallback is always available.
 
 ## Post-Installation Setup
 

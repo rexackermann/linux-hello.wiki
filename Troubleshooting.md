@@ -14,7 +14,21 @@
 ### 3. Face not recognized in different lighting
 *   **Fix**: Face recognition is sensitive to lighting. Use `face-auth add-sample` to add 3-5 more samples in the challenging lighting condition.
 
-### 4. Systemd service fails
+### 4. "libopenblas.so.0: cannot open shared object file"
+*   **Symptom**: NumPy/dlib import fails with missing library error.
+*   **Fix**: Install BLAS libraries. The installer should do this automatically with `sudo ./install.sh`. Manual fix:
+    ```bash
+    # Fedora/RHEL
+    sudo dnf install openblas blas lapack
+    
+    # Ubuntu/Debian
+    sudo apt install libopenblas-dev libblas-dev liblapack-dev
+    
+    # Arch
+    sudo pacman -S openblas
+    ```
+
+### 5. Systemd service fails
 *   **Fix**: Check logs with `journalctl --user -u face-auth-monitor -e`. Ensure `DISPLAY` and `XAUTHORITY` environment variables are correctly set in the service file (installer handles this, but manual moves might break it).
 
 ## FAQ
@@ -31,7 +45,21 @@ A: `~/.local/share/face-auth/face_auth.db`. It is an encrypted SQLite database.
 **Q: I'm locked out!**
 A: If PAM fails, it falls back to password. If you somehow broke PAM entirely, boot into a live USB, chroot, and revert changes to `/etc/pam.d/`.
 
+## PAM Troubleshooting
+
+### Face auth not triggering during sudo
+1. Check if face-auth is installed: `which face-auth`
+2. Test manually: `face-auth pam-authenticate $USER`
+3. Check PAM config: `grep face-auth /etc/pam.d/sudo`
+
+### Removing PAM quickly (emergency)
+```bash
+sudo sed -i '/pam_exec.so.*face-auth/d' /etc/pam.d/sudo
+sudo sed -i '/pam_exec.so.*face-auth/d' /etc/pam.d/gdm-password
+```
+
 ## Known Issues
 *   High CPU usage during enrollment (dlib dependency).
 *   Rotation invariance adds latency (checking 4 orientations).
 *   Conflict with other apps using the camera (only one app can access `/dev/video0` at a time).
+
