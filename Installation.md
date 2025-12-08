@@ -18,16 +18,16 @@
     cd linux-hello
     ```
 
-2.  **Run the installer (System-wide recommended)**:
+2.  **Run the installer (with sudo for GDM support)**:
     ```bash
     sudo ./install.sh
     ```
 
-    This script will:
-    *   Create a virtual environment (`venv/`)
-    *   Install Python dependencies
+    When run with `sudo`, the installer will:
+    *   **Auto-copy to `/opt/linux-hello`** for system-wide access
+    *   Install system dependencies (OpenBLAS, cmake, etc.)
+    *   Create a virtual environment with proper permissions
     *   Install the `face-auth` command to `/usr/local/bin`
-    *   Install systemd services
 
 3.  **Install PAM Module (For sudo/login capability)**:
     ```bash

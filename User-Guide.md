@@ -43,13 +43,9 @@ face-auth test
 ## Graphical User Interface (GUI)
 
 Launch the GUI with:
+Launch the GUI with:
 ```bash
-./launch-gui.sh
-# OR if installed to path:
-# (You might need to create a .desktop entry or run via python)
-~/.local/bin/face-auth-gui  # (if supported/linked)
-# Typically run from source:
-./venv/bin/python3 gui.py
+sudo /opt/linux-hello/launch-gui.sh
 ```
 
 The GUI allows you to:

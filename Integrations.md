@@ -8,7 +8,7 @@ You can use Linux Hello in your own scripts (e.g., `sudo` replacements, unlockin
 Source the library script:
 ```bash
 #!/bin/bash
-source /path/to/linux-hello/face-auth.sh
+source /opt/linux-hello/face-auth.sh
 
 echo "Please look at the camera..."
 if face_auth 5; then
